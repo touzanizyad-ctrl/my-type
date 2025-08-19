@@ -1,0 +1,102 @@
+<!DOCTYPE HTML>
+<head>
+    <title>MY TYPE</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>This is test to know your type , he takes your response to know your specific soulmate</h2>
+    <h1>LE BILAN CORPOREL</h1>
+    <h3>  Veuillez choisir parmi les reponses</h3>
+    <p> Quel type de poitrine preferes tu</p>
+    <form id="quizForm">
+        <input type="radio" name="type" value="EUROPE"> B-C<br>
+        <input type="radio" name="type" value="ASIE"> A-B<br>
+        <input type="radio" name="type" value="AMERIQUE"> C-D<br>
+        <input type="radio" name="type" value="AFRIQUE"> D-E<br>
+        <br>
+
+    <p> Quel type de fesses preferes tu</p>
+    
+        <input type="radio" name="P1" value="EUROPE">  ~95–100 cm.<br>
+        <input type="radio" name="P1" value="ASIE"> 90–95 cm.<br>
+        <input type="radio" name="P1" value="AMERIQUE">  95–105 cm <br>
+        <input type="radio" name="P1" value="AFRIQUE">  ~100 cm <br>
+        <br>
+
+    <p> Pour la tour de taille</p>
+  
+        <input type="radio" name="P2" value="EUROPE">  ~70–75 cm..<br>
+        <input type="radio" name="P2" value="AFRIQUE"> ~75–80 cm.<br>
+        <input type="radio" name="P2" value="ASIE"> ~65–70 cm.<br>
+        <br>
+
+    <p> Pour la taille</p>
+    
+        <input type="radio" name="P3" value="EUROPE"> ~165 cm.<br>
+        <input type="radio" name="P3" value="AMERIQUE"> ~163cm.<br>
+        <input type="radio" name="P3" value="AFRIQUE"> ~160 cm.<br>
+        <input type="radio" name="P3" value="ASIE"> ~158 cm.<br>
+        <br>
+
+    <p> Pour le poids</p>
+    
+        <input type="radio" name="P4" value="EUROPE"> ~65kg.<br>
+        <input type="radio" name="P4" value="ASIE"> ~55–60 kg.<br>
+        <input type="radio" name="P4" value="AMERIQUE"> ~65kg.<br>
+        <input type="radio" name="P4" value="AFRIQUE"> ~70 kg.<br>    
+        <br>
+
+<p> Pour les traits</p>
+    
+        <input type="radio" name="P5" value="EUROPE">  peau foncée et cheveux plus foncés.<br>
+        <input type="radio" name="P5" value="AFRIQUE"> peau foncée, diversité capillaire crépu, bouclé<br>
+        <input type="radio" name="P5" value="ASIE"> peau claire à mate selon les régions, cheveux majoritairement raides et noirs.<br>
+        <input type="radio" name="P5" value="AMERIQUE"> peau claire à foncée, cheveux lisses à bouclés<br>
+        <br>
+
+    <h1> LE BILAN PSYCHIQUE</h1>
+    <h3>  Veuillez choisir parmi les reponses</h3>
+    <p> Pour les valeurs dominantes chez la femme</p>
+    
+        <input type="radio" name="P6" value="EUROPE"> Liberté, égalité, indépendance <br>
+        <input type="radio" name="P6" value="AFRIQUE"> Famille, communauté, traditions  <br>
+        <input type="radio" name="P6" value="ASIE"> Respect, harmonie, discipline <br>
+        <input type="radio" name="p6" value="AMERIQUE"> Famille, passion, sociabilité <br>
+        <br>
+
+<p>Pour les traits PSYCHIQUE dominants</p>                                                   
+       
+           <input type="radio" name="P7" value="EUROPE">Assertivité, autonomie, ouverture culturelle, équilibre vie pro/perso <br>
+           <input type="radio" name="P7" value="AFRIQUE">Résilience, solidarité, spiritualité, attachement culturel<br>
+           <input type="radio" name="P7" value="ASIE">Patience, sens du devoir, respect des aînés, orientation vers la réussite<br>
+           <input type="radio" name="P7" value="AMERIQUE">Expressivité émotionnelle, intensité affective, chaleur humaine, optimisme<br>
+           <br>
+
+         <button type="button" onclick="calculerOrigine()">Envoyer</button>
+    </form>
+
+    <div class="result" id="resultat"></div>
+
+    <script>
+        function calculerOrigine() {
+            let form = document.getElementById("quizForm");
+            let data = new FormData(form);
+
+            let scores = { EUROPE: 0, AFRIQUE: 0, ASIE: 0, AMERIQUE: 0 };
+
+            for (let valeur of data.values()) {
+                if (scores[valeur] !== undefined) {
+                    scores[valeur]++;
+                }
+            }
+
+            // Trouver l'origine qui a le score le plus élevé
+            let origine = Object.keys(scores).reduce((a, b) => scores[a] > scores[b] ? a : b);
+
+            document.getElementById("resultat").innerText = 
+                "✅ Ta femme idéale est originaire de : " + origine;
+        }
+    </script>
+</body>
+</html>
+
